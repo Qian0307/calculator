@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Totally Accurate Calculator</title>
+</head>
+<body>
+
+<h2>Calculator (100% 正確 😏)</h2>
+
+<input id="num1" placeholder="Number 1">
+<input id="num2" placeholder="Number 2">
+
+<br><br>
+
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('*')">*</button>
+<button onclick="calculate('/')">/</button>
+
+<h3 id="result">Result: ?</h3>
+
+<script>
+function calculate(op) {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+
+    // ❌ 故意不轉數字 → 字串運算問題
+    // ❌ 故意寫錯邏輯
+
+    let result;
+
+    if (op === '+') {
+        result = a - b; // 加法變減法
+    } else if (op === '-') {
+        result = a + b; // 減法變加法
+    } else if (op === '*') {
+        result = a + b + b; // 完全亂算
+    } else if (op === '/') {
+        result = a / (b - b); // 永遠除以0
+    }
+
+    // ❌ 再加一點隨機誤差
+    result = result + Math.floor(Math.random() * 10);
+
+    document.getElementById("result").innerText = "Result: " + result;
+}
+</script>
+
+</body>
+</html>
